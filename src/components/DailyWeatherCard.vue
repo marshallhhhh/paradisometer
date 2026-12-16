@@ -2,7 +2,6 @@
 import Chevron from '@/components/icons/Chevron.vue'
 import { ref } from 'vue'
 import { getDescription, getImage } from '@/utils/wmoCodes'
-import { useForecast } from '@/queries/useForecast'
 
 const isOpen = ref(false)
 
@@ -47,6 +46,7 @@ defineProps({
         </div>
           <img class="weather-icon" :src="getImage(weather.weather_code)" />
           <span class="description">{{ getDescription(weather.weather_code) }}</span>
+          <span class="wave-height">{{ weather.wave_height_max.toFixed(1) }}m</span>
 
           <div class="temps">
             <span class="max">{{ (weather.temperature_2m_max).toFixed(0) }}°</span>
@@ -71,7 +71,7 @@ defineProps({
 
 .card-header {
   display: grid;
-  grid-template-columns: 125px 60px 1fr auto 25px;
+  grid-template-columns: 110px 60px 170px 1fr auto auto;
   grid-template-rows: 1fr;
   width: 100%;
   align-items: center;
@@ -116,6 +116,13 @@ defineProps({
 }
 
 .description {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  white-space: nowrap;
+  margin-right: 0.5rem;
+}
+
+.wave-height {
   font-size: 1.5rem;
   color: var(--color-text);
   white-space: nowrap;

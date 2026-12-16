@@ -26,6 +26,7 @@ const {
 .panel {
   display: flex;
   flex-direction: column;
+  min-width: max-content;
   border: 2px solid var(--color-border);
   border-radius: var(--border-radius);
   padding: 1rem;
